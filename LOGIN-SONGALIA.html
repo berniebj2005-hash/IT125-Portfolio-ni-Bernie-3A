@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+        }
+
+        p {
+            color: rgb(148, 2, 2);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>WELCOME!</h1>
+    <form id="loginForm">
+
+        <input type="text" id="username" placeholder="username" autofocus required><br>
+        <input type="password" id="password" placeholder="password" required><br><br>
+        <button type="submit" id="loginBtn">Login</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        let attempts = 0;
+        const maxAttempts = 3;
+
+        function login() {
+            const user = document.getElementById("username").value;
+            const pass = document.getElementById("password").value;
+            const message = document.getElementById("message");
+            const loginButton = document.getElementById("loginBtn");
+
+            if (user === "songalia" && pass === "songalia") {
+                attempts = 0;
+                message.textContent = "Login successful!";
+            } else {
+                attempts++;
+                if (attempts >= maxAttempts) {
+                    message.textContent = "Too many wrong credentials. You are now blocked.";
+                    loginButton.disabled = true;
+                } else {
+                    message.textContent =
+                        "Invalid Credentials. Attempts left: " + (maxAttempts - attempts);
+                }
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            login();
+        });
+    </script>
+
+</body>
+
+</html>
